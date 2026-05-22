@@ -1,8 +1,16 @@
 from django.contrib import admin
-from .models import Product,Order,OrderItem,User
+from api.models import Order, OrderItem, User
 
+class OrderItemInlines(admin.TabularInline):
+    model = OrderItem
+    
+    
+class OrderAdmin(admin.ModelAdmin):
+    inlines = [
+        OrderItemInlines
+    ] 
+    
 
+admin.site.register(Order, OrderAdmin)
 admin.site.register(User)
-admin.site.register(Product)
-admin.site.register(Order)
-admin.site.register(OrderItem)
+

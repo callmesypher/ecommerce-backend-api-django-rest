@@ -1,9 +1,14 @@
 from django.urls import path
+from rest_framework.routers import DefaultRouter
 from . import views
 
+
 urlpatterns = [
-    path('products/', views.product_list),
-    path('products/<int:pk>', views.product_details),
-    path('products/info', views.product_info),
-    path('orders/', views.order_list),
+    path('products/', views.ProductListApiView.as_view()),
+    path('products/info', views.ProductInfoAPIView.as_view()),
+    path('products/<int:product_id>', views.ProductDetailApiView.as_view()),
 ]
+
+router = DefaultRouter()
+router.register(r'orders', views.OrderViewSet)
+urlpatterns += router.urls

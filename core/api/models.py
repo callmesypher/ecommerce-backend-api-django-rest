@@ -28,9 +28,9 @@ class Product(models.Model):
 class Order(models.Model):
     
     class StatusChoices(models.TextChoices):
-        PENDING = ('PENDING','pending')
-        COMPLETED = ('COMPLETED','completed')
-        CANCELLED = ('CANCELLED','cancelled')
+        pending = ('PENDING','pending')
+        completed = ('COMPLETED','completed')
+        cancelled = ('CANCELLED','cancelled')
         
     order_id = models.UUIDField(
         primary_key=True, 
@@ -45,7 +45,7 @@ class Order(models.Model):
     status = models.CharField(
         max_length=10,
         choices= StatusChoices.choices,
-        default= StatusChoices.PENDING
+        default= StatusChoices.pending
     )
     
     

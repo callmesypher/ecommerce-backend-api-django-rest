@@ -1,0 +1,116 @@
+GET http://127.0.0.1:8000/products HTTP/1.1
+
+
+###
+POST http://127.0.0.1:8000/products/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzc4NDk2MDk2LCJpYXQiOjE3Nzg0OTU3OTcsImp0aSI6ImNkNDY2NDQyOWZiZTQwZWQ5N2Y1MmU5MzI0ZGVmZWFlIiwidXNlcl9pZCI6IjEifQ.OwcGl2iMangIUogcRz9LdhPzmfDOzBAZvrZayr5dCgc
+
+{
+    "name": "Teddy Bear",
+    "description": "Description of Teddy Bear",
+    "price": 19.99,
+    "stock": 0
+}
+
+###
+POST http://127.0.0.1:8000/api/token/ HTTP/1.1
+Content-Type: application/json
+
+{
+    "username": "admin",
+    "password": "admin1234"
+}
+
+
+###
+
+POST http://127.0.0.1:8000/api/token/refresh/ HTTP/1.1
+Content-Type: application/json
+
+{
+    "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3OTIwMjI2MiwiaWF0IjoxNzc5MTE1ODYyLCJqdGkiOiIyNTU3ZjdiNjQ2MDE0YzZkYTJmYzViNTQ5NjQ0ZTRlNCIsInVzZXJfaWQiOiIxIn0.PDmkyLDcn-_dRoqHjih6Nh9cD94gbdLwPPPukr9QQSQ"
+    
+}
+
+
+###
+GET http://127.0.0.1:8000/products/4 HTTP/1.1
+
+###
+PUT http://127.0.0.1:8000/products/4 HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzc4MTc5NzY3LCJpYXQiOjE3NzgxNzk0NjcsImp0aSI6IjkwOWYyYTE5NTM2ZTQzZDJiZTEwZDdhMDgwZWZlNmJmIiwidXNlcl9pZCI6IjEifQ.VDMfsJ9mFX6uau3lcS7mZTiymhpTnnuuhsGAMtzUAYA
+
+{
+    "name": "Updated Laptop",
+    "description": "Updated description of Laptop",
+    "price": 19.99,
+    "stock": 3
+}
+
+###
+DELETE http://127.0.0.1:8000/products/4 HTTP/1.1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzc4MTc5NzY3LCJpYXQiOjE3NzgxNzk0NjcsImp0aSI6IjkwOWYyYTE5NTM2ZTQzZDJiZTEwZDdhMDgwZWZlNmJmIiwidXNlcl9pZCI6IjEifQ.VDMfsJ9mFX6uau3lcS7mZTiymhpTnnuuhsGAMtzUAYA
+
+
+###
+PATCH http://127.0.0.1:8000/products/4 HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzc4MTgwMzIzLCJpYXQiOjE3NzgxODAwMjMsImp0aSI6IjdmYzg0Mjg4OTMyOTQwYjdiMmM2YmQ4ZjRkYjI4OThlIiwidXNlcl9pZCI6IjEifQ.fFo0N-KS0Pb6WgOGqFg8N9TYKIJUNxNbMa67uKdeETg
+
+{
+    "name": "Updated Rose toy"
+}
+
+###
+GET http://127.0.0.1:8000/orders HTTP/1.1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzc4NjYwMjIxLCJpYXQiOjE3Nzg2NTk5MjEsImp0aSI6ImZiOTQyY2QyODI0NTQyYTFhNmU5NmIxZDNlZjU4YmEyIiwidXNlcl9pZCI6IjIifQ.Dg2mg8AmeWPMVLv-tkQ2uXHtMINcjqjkWwqAyRaasoA
+
+###
+POST http://127.0.0.1:8000/orders/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzc5MTE1NDgwLCJpYXQiOjE3NzkxMTUxODAsImp0aSI6ImQwZjZhNTA1OWJjYjQ2MWFhMTEyYWJmMmFmODdjMTZiIiwidXNlcl9pZCI6IjIifQ.BEdZhg33VchxLIAcUC1vK2I-NhFrvpCoXg52ro2ogbk
+
+{
+    "status": "PENDING",
+    "items": [
+        {
+            "product": 2,
+            "quantity": 2
+        },
+
+        {
+            "product": 3,
+            "quantity": 1
+        }
+    ]
+
+}
+
+###
+GET http://127.0.0.1:8000/orders/f33668d1-e6cf-470c-b36f-8f1098e323ed HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzc5MTE2MjYzLCJpYXQiOjE3NzkxMTU5NjMsImp0aSI6ImM1YTBkODEwM2QwMTRiNDA5MzQzMWFlZGNmNWRiODI5IiwidXNlcl9pZCI6IjEifQ.17i2eabSJK8ihk88PmoukII1iABJeeF50V0Bypgf1-s
+
+
+###
+PUT http://127.0.0.1:8000/orders/1361b603-f7e5-4854-83ae-cbc19fe68782/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzc5MTE2MjYzLCJpYXQiOjE3NzkxMTU5NjMsImp0aSI6ImM1YTBkODEwM2QwMTRiNDA5MzQzMWFlZGNmNWRiODI5IiwidXNlcl9pZCI6IjEifQ.17i2eabSJK8ihk88PmoukII1iABJeeF50V0Bypgf1-s
+
+{
+    "status": "PENDING",
+    "items": [
+        {
+            "product": 2,
+            "quantity": 2
+        },
+
+        {
+            "product": 3,
+            "quantity": 1
+        }
+    ]
+
+}
